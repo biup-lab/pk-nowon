@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PK독학재수학원 노원점</title>
+<meta name="description" content="노원역 5번 출구 PK독학재수학원 노원점. 공부량을 재서 짜는 개별 스케줄, 주간 점검, 매주 월요일 학부모 리포트, 오전 8시부터 밤 10시까지 질의응답.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 학부모에게 차분하게. 질문 하나에 실제로 하는 일 하나로 답한다. 다른 학원 비교·과장·실적 숫자 없음.
+IDEA: 멘토 책상 위의 개별 스케줄표와 점검 노트. 고민 말풍선 → 질문 카드마다 PK가 실제로 하는 방법.
+PICTURE: 실제 스케줄표·점검 장면·모의고사 확인 사진, 스톱워치 공부량 측정, 월요일 리포트 화면 예시, 8→22 질의응답 시계.
+COLOUR and TYPE: 기존 PK 노원 카드의 짙은 숯색 + 초록을 차분하게 정리(짙은 숲빛 바탕, 초록은 강조에만). Noto Sans KR 900/700/400.
+LAYOUT: 모바일 한 줄 스크롤, 어두운 고민 장 → 밝은 답 장 교대, V자 이음새로 아래로 이끔. 하단 고정 상담 버튼.
+*/
+:root{color-scheme:light;
+--ink:#14201a;--deep:#1b2a22;--deep2:#223429;--g:#157a46;--g2:#4fd08b;--mint:#edf7f1;--line:#dcebe2;
+--txt:#16211b;--sub:#5a6a61;--paper:#f6f8f6;--white:#fff;--sand:#d9c79a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#dfe6e1;color:var(--txt);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+.page{max-width:480px;margin:0 auto;background:var(--white);padding-bottom:84px;box-shadow:0 0 40px rgba(20,32,26,.14)}
+img{display:block;max-width:100%}
+.sec{position:relative;padding:64px 22px 60px;text-align:center}
+.sec.v::after{content:"";position:absolute;left:0;right:0;bottom:-30px;height:31px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%);z-index:2}
+.sec.v+.sec{padding-top:86px}
+.dark{background:var(--ink);color:#fff}.deep{background:var(--deep);color:#fff}
+.mint{background:var(--mint)}.paper{background:var(--paper)}.white{background:#fff}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:6px 14px;border-radius:99px;border:1.5px solid var(--g);color:var(--g);margin-bottom:16px;background:#fff}
+.dark .pill,.deep .pill{border-color:var(--g2);color:#d6f3e3;background:transparent}
+.lead{font-size:16px;color:var(--sub);margin:0 0 6px}
+.dark .lead,.deep .lead{color:#b9cfc2}
+.h{font-size:clamp(25px,7vw,30px);line-height:1.32;font-weight:900;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.h .em{color:var(--g)}.dark .h .em,.deep .h .em{color:var(--g2)}
+.mark{background:var(--g);color:#fff;padding:0 8px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.desc{font-size:16px;color:var(--sub);margin:18px auto 0;max-width:380px}
+.dark .desc,.deep .desc{color:#c6d8cd}
+.desc strong{color:var(--txt)}.dark .desc strong,.deep .desc strong{color:#fff}
+.q{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 16px 8px 8px;margin-bottom:18px;box-shadow:0 4px 14px rgba(21,122,70,.10);text-align:left}
+.q b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-size:14px}
+.dark .q,.deep .q{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+.dark .q b,.deep .q b{background:var(--g2);color:var(--ink)}
+.card{background:#fff;border-radius:18px;padding:22px 20px;text-align:left;box-shadow:0 6px 22px rgba(20,32,26,.08)}
+.stack{display:grid;gap:12px;margin-top:28px}
+.ic{width:22px;height:22px;flex:none}
+.photo{margin:28px -22px 0;position:relative}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo figcaption{font-size:13px;color:var(--sub);margin-top:8px;padding:0 22px}
+.dark .photo figcaption,.deep .photo figcaption{color:#9db3a6}
+/* 표지 */
+.hero{background:var(--ink);color:#fff;text-align:center;padding:0 22px 40px}
+.hero .ph{margin:0 -22px;height:440px;background:url(img/hero.jpg) center 78%/cover;position:relative}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,26,0) 0%,rgba(20,32,26,0) 70%,var(--ink) 100%)}
+.hero .tag{position:relative;margin-top:-30px;font-size:14px;font-weight:500;color:#cfe7da}
+.hero h1{font-size:clamp(30px,8.6vw,38px);line-height:1.28;font-weight:900;margin:10px 0 0;letter-spacing:-.03em}
+.hero h1 .em{color:var(--g2)}
+.hero .sub{font-size:17px;color:#cbdcd2;margin:18px 0 0;line-height:1.55}
+.infobar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border:1px solid rgba(255,255,255,.18);border-radius:16px;background:rgba(255,255,255,.05)}
+.infobar div{padding:14px 4px}.infobar div+div{border-left:1px solid rgba(255,255,255,.14)}
+.infobar strong{display:block;font-size:16px;font-weight:900;white-space:nowrap}.infobar span{font-size:12.5px;color:#a9c2b4}
+/* 말풍선 */
+.bubbles{display:grid;gap:14px;margin:30px 0 8px}
+.bub{max-width:86%;padding:14px 18px;border-radius:20px;background:#24372c;color:#fff;font-size:16px;font-weight:500;text-align:left}
+.bub:nth-child(odd){justify-self:start;border-bottom-left-radius:6px}
+.bub:nth-child(even){justify-self:end;border-bottom-right-radius:6px;background:#2c4436}
+.bub b{color:var(--g2)}
+.arc{margin:40px -22px -60px;padding:46px 22px 56px;background:var(--g);border-radius:50% 50% 0 0/38px 38px 0 0}
+.arc p{margin:0;font-size:22px;font-weight:900;line-height:1.4}
+.arc small{display:block;font-size:15px;font-weight:500;color:#e0f5e9;margin-bottom:6px}
+/* 원장 이야기 */
+.quote{margin:26px 0 0;padding:26px 22px;border-radius:18px;background:#fff;box-shadow:0 6px 22px rgba(20,32,26,.07);text-align:left}
+.quote .mk{font-size:46px;line-height:.6;font-weight:900;color:var(--g);display:block;height:22px}
+.quote p{margin:0;font-size:16px;color:var(--sub)}
+.quote p+p{margin-top:12px}
+.quote .big{font-size:20px;font-weight:900;color:var(--ink);line-height:1.45}
+.sig{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.sig .av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--g);display:grid;place-items:center}
+.sig strong{display:block;font-size:16px}.sig span{font-size:13.5px;color:var(--sub)}
+/* 방법 칩 */
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;padding:9px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.chip svg{width:18px;height:18px;color:var(--g)}
+.dark .chip,.deep .chip{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.2);color:#fff}
+.dark .chip svg,.deep .chip svg{color:var(--g2)}
+.note{margin:26px auto 0;max-width:360px;padding:16px 18px;border-left:3px solid var(--g);background:var(--mint);text-align:left;font-size:16px;font-weight:700;color:var(--ink);border-radius:0 12px 12px 0}
+.note small{display:block;font-size:13.5px;font-weight:500;color:var(--sub);margin-top:4px}
+/* 공부량 측정 */
+.meas{margin-top:28px;display:grid;gap:10px}
+.meas .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left}
+.meas .sw{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--g);display:grid;place-items:center}
+.meas .sw svg{width:24px;height:24px}
+.meas b{font-size:16px}.meas small{display:block;font-size:13.5px;color:var(--sub)}
+.meas .t{font-size:15px;font-weight:900;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meas .row.hl{background:var(--g);border:0;color:#fff}.meas .row.hl small{color:#dff5e8}.meas .row.hl .sw{background:rgba(255,255,255,.18);color:#fff}.meas .row.hl .t{color:#fff}
+.down{display:grid;place-items:center;color:var(--g);height:18px}.down svg{width:20px;height:20px;transform:rotate(90deg)}
+/* 점검 체크 */
+.step{display:flex;gap:14px;align-items:center}
+.step .num{flex:none;width:40px;height:40px;border-radius:12px;background:var(--mint);color:var(--g);display:grid;place-items:center}
+.step h4{margin:0;font-size:17px;font-weight:700}
+.step p{margin:2px 0 0;font-size:14px;color:var(--sub)}
+/* 리포트 */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 18px minmax(0,1fr);align-items:center;margin-top:28px}
+.flow .f{background:#fff;border-radius:14px;padding:14px 6px;font-size:14px;font-weight:700;line-height:1.35;box-shadow:0 4px 14px rgba(20,32,26,.07)}
+.flow .f span{display:block;font-size:12px;font-weight:500;color:var(--sub);margin-bottom:2px}
+.flow .f.hl{background:var(--g);color:#fff}.flow .f.hl span{color:#dff5e8}
+.flow svg{width:18px;height:18px;color:var(--g)}
+.phone{position:relative;width:250px;margin:34px auto 0;border-radius:34px;background:var(--ink);padding:12px;box-shadow:0 20px 40px rgba(20,32,26,.25)}
+.screen{border-radius:24px;background:#fff;padding:18px 16px 20px;text-align:left}
+.screen .top{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.screen h5{margin:10px 0 14px;font-size:17px;font-weight:900;color:var(--ink)}
+.rrow{padding:10px 0;border-top:1px solid var(--line)}
+.rrow b{font-size:13px;color:var(--g)}
+.sk{height:7px;border-radius:9px;background:#e4efe8;margin-top:7px}
+.badge{position:absolute;top:-16px;right:-20px;width:78px;height:78px;border-radius:50%;background:var(--sand);color:var(--ink);display:grid;place-items:center;text-align:center;font-weight:900;font-size:14.5px;line-height:1.15;transform:rotate(10deg);box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.ex{font-size:13px;color:var(--sub);margin-top:12px}
+/* 8 → 22 */
+.clock{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 6px}
+.clock .n{font-size:clamp(66px,21vw,92px);font-weight:900;line-height:1;letter-spacing:-.04em}
+.clock .n small{font-size:.3em;font-weight:700;margin-left:2px;color:#b9cfc2}
+.clock .n.end{color:var(--g2)}
+.clock svg{width:34px;height:34px;color:var(--g2)}
+.facts{display:grid;gap:10px;margin-top:30px;text-align:left}
+.facts div{display:flex;gap:14px;align-items:center;padding:16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);font-size:16px;font-weight:500}
+.facts i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--g2);color:var(--ink);display:grid;place-items:center}
+.facts i svg{width:16px;height:16px}
+/* 학생마다 다르게 */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:26px}
+.two .card{padding:20px 14px;text-align:left}
+.two h4{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--sub)}
+.two p{margin:0;font-size:17px;font-weight:900;color:var(--ink);line-height:1.4}
+.two p span{color:var(--g)}
+.voice{margin-top:26px;padding:20px;border-radius:18px;background:var(--ink);color:#fff;text-align:left}
+.voice p{margin:0;font-size:16px;line-height:1.6}
+.voice small{display:block;margin-top:10px;font-size:13px;color:#a9c2b4}
+/* 운영진 */
+.spec{margin-top:28px;display:grid;gap:10px}
+.spec div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left}
+.spec span{font-size:14.5px;color:var(--sub)}
+.spec strong{font-size:16.5px;font-weight:900;color:var(--ink);text-align:right}
+.spec .top{background:var(--g);border:0}.spec .top span{color:#dff5e8}.spec .top strong{color:#fff}
+/* 입시 갈림길 */
+.fork{margin-top:28px;display:grid;gap:0;justify-items:center}
+.fork .start{padding:14px 20px;border-radius:14px;background:var(--ink);color:#fff;font-weight:900;font-size:16px}
+.fork .stem{width:2px;height:22px;background:var(--g)}
+.fork .goal{padding:10px 18px;border-radius:99px;border:2px solid var(--g);color:var(--g);font-weight:900;font-size:15px;background:#fff}
+.fork .branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:22px;position:relative}
+.fork .branches::before{content:"";position:absolute;top:-12px;left:16%;right:16%;height:12px;border:2px solid var(--g);border-bottom:0;border-radius:10px 10px 0 0}
+.fork .b{background:#fff;border-radius:14px;padding:14px 6px;font-size:14px;font-weight:700;line-height:1.4;box-shadow:0 4px 14px rgba(20,32,26,.07)}
+.fork .b small{display:block;font-size:12px;color:var(--sub);font-weight:500}
+.mock{margin-top:30px;padding:20px 18px;border-radius:18px;background:#fff;box-shadow:0 6px 22px rgba(20,32,26,.08);text-align:left}
+.mock h4{margin:0 0 10px;font-size:17px;font-weight:900}
+.mock ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mock li{font-size:13.5px;font-weight:700;padding:6px 10px;border-radius:8px;background:var(--mint);color:var(--ink)}
+.mock p{margin:12px 0 0;font-size:15px;color:var(--sub)}
+/* 시설 */
+.fac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.fac div{background:#fff;border-radius:16px;padding:18px 14px;text-align:left;box-shadow:0 4px 14px rgba(20,32,26,.06)}
+.fac svg{width:28px;height:28px;color:var(--g);margin-bottom:8px}
+.fac b{display:block;font-size:15.5px;line-height:1.4}.fac small{font-size:13px;color:var(--sub)}
+.hours{margin-top:24px;display:grid;gap:8px}
+.hours div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;padding:13px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left;font-size:15px}
+.hours span{color:var(--sub);font-size:14px}.hours strong{font-weight:700;font-variant-numeric:tabular-nums}
+/* 대상 */
+.who .card{display:flex;gap:12px;align-items:center;padding:16px 18px}
+.who .card p{margin:0;font-size:16px;font-weight:700}
+.who .card small{display:block;font-weight:500;color:var(--sub);font-size:14px}
+.ck{flex:none;width:28px;height:28px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#fff}
+.ck svg{width:16px;height:16px}
+.fit{margin-top:26px;padding:20px 18px;border-radius:18px;border:2px dashed var(--g);text-align:left;background:#fff}
+.fit h4{margin:0 0 8px;font-size:15px;color:var(--g)}
+.fit p{margin:0;font-size:16.5px;font-weight:700;line-height:1.55;color:var(--ink)}
+/* 상담 */
+.tl{margin-top:26px;display:grid;gap:0;text-align:left}
+.tl div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding-bottom:16px;position:relative}
+.tl div:not(:last-child)::before{content:"";position:absolute;left:16px;top:32px;bottom:0;width:2px;background:var(--line)}
+.tl i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px}
+.tl b{display:block;font-size:16px;line-height:1.4;padding-top:5px}.tl small{font-size:14px;color:var(--sub)}
+.cta{display:grid;gap:10px;margin-top:24px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;font-size:17px;font-weight:900;text-decoration:none}
+.btn.main{background:var(--g);color:#fff;box-shadow:0 10px 22px rgba(21,122,70,.33)}
+.btn.line{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+.btn svg{width:20px;height:20px}
+.addr{margin-top:20px;font-size:14.5px;color:var(--sub)}
+.addr strong{display:block;color:var(--txt);font-size:16px}
+/* 전화 상담 신청 폼 (BIUP 표준) */
+.lf-wrap{background:var(--mint);padding:56px 18px 64px;text-align:center}
+.lf-title{font-size:15px;font-weight:700;color:var(--g);margin:0 0 6px}
+.lf-line{font-size:19px;font-weight:900;color:var(--ink);margin:0 0 20px;line-height:1.45}
+.lf{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;overflow:hidden}
+.lf-q{border-bottom:1px solid var(--line)}
+.lf-h{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:12px 14px;background:none;border:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.lf-h .n{flex:none;font-size:13px;font-weight:900;color:var(--g)}
+.lf-h .t{flex:1;font-size:15.5px;font-weight:700;line-height:1.4}
+.lf-h .v{flex:none;max-width:42%;font-size:13.5px;color:var(--sub);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lf-q.done .lf-h .v{color:var(--g);font-weight:700}
+.lf-o{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 14px 14px}
+.lf-q.open .lf-o{display:grid}
+.lf-c{display:flex;align-items:center;gap:8px;height:42px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font:600 14px/1.2 "Noto Sans KR",sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.lf-c .bx{flex:none;width:18px;height:18px;border:1.5px solid #b8c9bf;border-radius:4px;display:grid;place-items:center;background:#fff}
+.lf-c .bx svg{width:12px;height:12px;color:#fff;opacity:0}
+.lf-c.on{background:var(--mint);border-color:var(--g);color:var(--g)}
+.lf-c.on .bx{background:var(--g);border-color:var(--g)}.lf-c.on .bx svg{opacity:1}
+.lf-g{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+.lf-g .lb{flex:none;font-size:15px;font-weight:700;color:var(--ink)}
+.lf-g .bt{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lf-g button{height:40px;border:1px solid var(--line);border-radius:8px;background:#fff;font:700 14px/1 "Noto Sans KR",sans-serif;color:var(--ink);cursor:pointer;white-space:nowrap;padding:0 2px}
+.lf-g button.on{background:var(--g);border-color:var(--g);color:#fff}
+.lf-b{padding:14px}
+.lf-b input[type=tel]{width:100%;height:48px;border:1px solid var(--line);border-radius:8px;padding:0 14px;font:600 16px/1 "Noto Sans KR",sans-serif;color:var(--ink)}
+.lf-b input[type=tel]:focus{outline:2px solid var(--g2);border-color:var(--g)}
+.lf-a{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;color:var(--sub);cursor:pointer}
+.lf-a input{width:18px;height:18px;margin:0;accent-color:var(--g)}
+.lf-e{min-height:18px;margin:8px 0 0;font-size:13.5px;font-weight:700;color:#b3261e}
+.lf-s{width:100%;height:52px;margin-top:6px;border:0;border-radius:10px;background:var(--g);color:#fff;font:900 17px/1 "Noto Sans KR",sans-serif;cursor:pointer}
+.lf-s:disabled{opacity:.6}
+.lf-ok{padding:34px 16px;text-align:center;font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.5}
+.lf-c:focus-visible,.lf-g button:focus-visible,.lf-h:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+.addr2{margin-top:22px;font-size:14px;color:var(--sub)}.addr2 strong{display:block;color:var(--txt);font-size:15.5px}
+footer{background:var(--ink);color:#9db3a6;font-size:12.5px;text-align:center;padding:26px 20px}
+footer strong{color:#fff;font-size:15px;display:block;margin-bottom:4px}
+.sticky{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);z-index:10;display:flex;gap:8px}
+.sticky a{flex:1;min-height:50px;font-size:16px}
+.sticky .line{flex:0 0 32%}
+a:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:360px){.sec{padding-left:16px;padding-right:16px}.photo{margin-left:-16px;margin-right:-16px}.arc,.hero .ph{margin-left:-16px;margin-right:-16px}.flow .f,.fork .b{font-size:13px}.two p{font-size:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h13m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="sw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.5h4M18.5 6.5l1.5-1.5"/></g></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></g></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></g></symbol>
+ <symbol id="qa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h11a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V7a2 2 0 012-2z"/><path d="M19 9h1a2 2 0 012 2v5a2 2 0 01-2 2h-1v3l-3-3h-4"/></g></symbol>
+ <symbol id="pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></g></symbol>
+ <symbol id="user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.5-3.8 4.2-5.5 7.5-5.5s6 1.7 7.5 5.5"/></g></symbol>
+ <symbol id="air" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9h11a3 3 0 10-3-3M3 14h15a3 3 0 11-3 3M3 19h7"/></g></symbol>
+ <symbol id="snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></g></symbol>
+ <symbol id="seat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4v16M20 4v16M4 12h16"/><path d="M8 12V8h8v4"/></g></symbol>
+ <symbol id="lines" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16M7 9h1M16 9h1M7 14h1M16 14h1"/></g></symbol>
+ <symbol id="tel" viewBox="0 0 24 24"><path d="M6.6 3.5l2.6.4 1.3 4-2 1.6a12 12 0 006 6l1.6-2 4 1.3.4 2.6c-.2 1.4-1.4 2.6-2.9 2.6C10.4 20 4 13.6 4 6.4 4 4.9 5.2 3.7 6.6 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main class="page">
+
+<!-- 01 표지 -->
+<header class="hero">
+ <div class="ph" role="img" aria-label="책상 앞에 나란히 놓인 의자 두 개와 켜진 스탠드"></div>
+ <p class="tag">노원역 5번 출구 · PK독학재수학원 노원점</p>
+ <h1>공부는 혼자 해도,<br><span class="em">관리는 저희가<br>수능 날까지 합니다</span></h1>
+ <p class="sub">계획 짜기, 점검, 질문, 학부모 보고까지<br>사람이 직접 챙기는 독학재수학원</p>
+ <div class="infobar">
+  <div><strong>8시~22시</strong><span>질문 가능</span></div>
+  <div><strong>매주 월요일</strong><span>학부모 보고</span></div>
+  <div><strong>9명</strong><span>전 과목 멘토</span></div>
+ </div>
+</header>
+
+<!-- 02 고민 -->
+<section class="sec dark">
+ <span class="pill">독학재수를 고민하시는 학부모님께</span>
+ <h2 class="h">혹시 이런 걱정,<br><span class="em">하고 계시지 않나요?</span></h2>
+ <div class="bubbles">
+  <div class="bub rv">독학재수면 결국 <b>혼자 하는 거</b> 아닌가요?</div>
+  <div class="bub rv">계획은 <b>누가, 어떻게</b> 세워 주나요?</div>
+  <div class="bub rv">정말 공부했는지 <b>저는 어떻게 알죠?</b></div>
+  <div class="bub rv">모르는 문제는 <b>언제</b> 물어볼 수 있나요?</div>
+  <div class="bub rv">아이가 흔들리면 <b>누가 잡아 주나요?</b></div>
+ </div>
+ <div class="arc">
+  <small>저희가 실제로 하는 방법으로,</small>
+  <p>하나씩 답해 드리겠습니다.</p>
+ </div>
+</section>
+
+<!-- 03 원장 이야기 -->
+<section class="sec paper v">
+ <p class="lead">이 학원을 만든 이유</p>
+ <h2 class="h">교육은<br><span class="em">사람이 하는 일이니까요</span></h2>
+ <div class="quote rv">
+  <span class="mk">“</span>
+  <p class="big">자리만 주고 “알아서 해라”,<br>그런 학원은 싫었습니다.</p>
+  <p>예전에 오후 4시에 공부를 시작해 새벽에 잠드는 학생을 가르쳤습니다. 억지로 바꾸지 않고, 그 리듬에 맞춰 1년 6개월을 함께 갔습니다.</p>
+  <p>그때 알았습니다. 학생마다 공부하는 방식이 다르다는 것을요. 그래서 공부 방법까지 함께 봐 주는 학원을 만들었습니다.</p>
+  <div class="sig"><span class="av"><svg class="ic"><use href="#user"/></svg></span><div><strong>정성훈 원장</strong><span>학생 지도 25년 이상 · 지금도 수학을 직접 가르칩니다</span></div></div>
+ </div>
+</section>
+
+<!-- 04 Q 혼자 -->
+<section class="sec white">
+ <div class="q"><b>Q</b>독학재수면 결국 혼자 하는 거 아닌가요?</div>
+ <h2 class="h">공부는 본인이,<br><span class="mark">방법은 저희가 잡아 드립니다</span></h2>
+ <p class="desc">어떤 인강을 들을지, 국어 언매는 언제 시작할지, 노트는 어떻게 쓸지. 공부 방법은 저희가 함께 정해 드립니다.</p>
+ <div class="chips rv">
+  <span class="chip"><svg><use href="#book"/></svg>인강·교재 추천</span>
+  <span class="chip"><svg><use href="#cal"/></svg>과목별 시작 시점</span>
+  <span class="chip"><svg><use href="#pen"/></svg>노트 필기법</span>
+  <span class="chip"><svg><use href="#qa"/></svg>막힌 단원 풀기</span>
+ </div>
+ <div class="note rv">아이 마음이 흔들리는 건<br>대부분 공부 방법을 잃었을 때입니다.<small>막힌 게 보이면 저희가 먼저 불러서 방법을 다시 잡아 줍니다.</small></div>
+</section>
+
+<!-- 05 Q 계획 -->
+<section class="sec mint v">
+ <div class="q"><b>Q</b>계획은 누가, 어떻게 세워 주나요?</div>
+ <h2 class="h">“수학 공부하기”가 아니라<br><span class="em">몇 문제, 몇 분까지 정해 줍니다</span></h2>
+ <div class="meas">
+  <div class="row rv"><span class="sw"><svg><use href="#sw"/></svg></span><div><b>강의 1개 듣는 시간</b><small>추천한 인강을 직접 들어 보며 잽니다</small></div><span class="t">1단계</span></div>
+  <div class="down"><svg><use href="#arr"/></svg></div>
+  <div class="row rv"><span class="sw"><svg><use href="#sw"/></svg></span><div><b>문제 풀고 오답 고치는 시간</b><small>아이마다 다른 속도를 그대로 잽니다</small></div><span class="t">2단계</span></div>
+  <div class="down"><svg><use href="#arr"/></svg></div>
+  <div class="row hl rv"><span class="sw"><svg><use href="#cal"/></svg></span><div><b>한 달 계획표 완성</b><small>잰 시간에 맞춰 하루 분량을 정합니다</small></div><span class="t">3단계</span></div>
+ </div>
+ <figure class="photo rv"><img src="img/plan.jpg" alt="빈 주간 계획표 위에 놓인 스톱워치"><figcaption>다니는 학원 수업과 숙제 시간도 계획에 넣습니다</figcaption></figure>
+</section>
+
+<!-- 06 Q 정말 했는지 -->
+<section class="sec white">
+ <div class="q"><b>Q</b>정말 공부했는지, 저는 어떻게 알죠?</div>
+ <h2 class="h">일주일에 1~2번,<br><span class="em">책을 펴 놓고 직접 확인합니다</span></h2>
+ <div class="stack">
+  <div class="card rv"><div class="step"><div class="num"><svg class="ic"><use href="#ck"/></svg></div><div><h4>했는지만 보지 않습니다</h4><p>틀린 문제를 어떻게 고쳤는지까지 봅니다</p></div></div></div>
+  <div class="card rv"><div class="step"><div class="num"><svg class="ic"><use href="#qa"/></svg></div><div><h4>말로 설명해 보게 합니다</h4><p>탐구 과목은 제대로 이해했는지 말로 확인합니다</p></div></div></div>
+  <div class="card rv"><div class="step"><div class="num"><svg class="ic"><use href="#book"/></svg></div><div><h4>학원 숙제도 같이 봅니다</h4><p>다니는 학원 숙제까지 함께 검사합니다</p></div></div></div>
+ </div>
+ <figure class="photo rv"><img src="img/check.jpg" alt="빨간 펜으로 표시한 문제집과 색인 탭이 붙은 책 더미"></figure>
+</section>
+
+<!-- 07 리포트 -->
+<section class="sec paper v">
+ <p class="lead">확인한 내용은 학부모님께</p>
+ <h2 class="h">매주 월요일,<br><span class="em">과목별로 알려 드립니다</span></h2>
+ <div class="flow rv">
+  <div class="f"><span>1</span>멘토가<br>기록</div>
+  <svg><use href="#arr"/></svg>
+  <div class="f"><span>2</span>과목별로<br>정리</div>
+  <svg><use href="#arr"/></svg>
+  <div class="f hl"><span>3</span>학부모님께<br>발송</div>
+ </div>
+ <div class="phone rv">
+  <div class="badge">매주<br>월요일</div>
+  <div class="screen">
+   <div class="top"><span>PK 노원 · 이번 주</span></div>
+   <h5>주간 학습 리포트</h5>
+   <div class="rrow"><b>이번 주 진도</b><div class="sk" style="width:92%"></div><div class="sk" style="width:70%"></div></div>
+   <div class="rrow"><b>부족한 점</b><div class="sk" style="width:80%"></div></div>
+   <div class="rrow"><b>다음 주 계획</b><div class="sk" style="width:86%"></div><div class="sk" style="width:58%"></div></div>
+  </div>
+ </div>
+ <p class="ex">화면 예시입니다</p>
+</section>
+
+<!-- 08 Q 질문 -->
+<section class="sec dark">
+ <div class="q"><b>Q</b>모르는 문제는 언제 물어볼 수 있나요?</div>
+ <div class="clock" aria-label="오전 8시부터 오후 10시까지">
+  <span class="n">8<small>시</small></span><svg><use href="#arr"/></svg><span class="n end">22<small>시</small></span>
+ </div>
+ <h2 class="h" style="font-size:22px">아침 8시부터 밤 10시까지,<br>토요일에도 질문할 수 있습니다</h2>
+ <div class="facts">
+  <div class="rv"><i><svg><use href="#ck"/></svg></i>몇 개를 물어도, 어려운 문제여도 괜찮습니다</div>
+  <div class="rv"><i><svg><use href="#ck"/></svg></i>문제집 한 권을 통째로 질문한 학생도 있습니다</div>
+  <div class="rv"><i><svg><use href="#ck"/></svg></i>전 과목을 답할 수 있는 부원장님과 전문 강사님이 받습니다</div>
+ </div>
+ <figure class="photo rv"><img src="img/night.jpg" alt="스탠드 불빛 아래 펼쳐진 문제집과 연필"></figure>
+</section>
+
+<!-- 09 Q 흔들리면 -->
+<section class="sec mint">
+ <div class="q"><b>Q</b>아이가 흔들리면 누가 잡아 주나요?</div>
+ <h2 class="h">처음 온 학생도<br><span class="em">일단 믿고 시작합니다</span></h2>
+ <p class="desc">공부 시간만큼 중요한 게 “누군가 나를 알아준다”는 마음입니다. 그래서 학생마다 다르게 대합니다.</p>
+ <div class="two rv">
+  <div class="card"><h4>규칙 없이 지내던 학생은</h4><p><span>규칙</span>부터<br>잡아 주고</p></div>
+  <div class="card"><h4>스스로를 너무 몰아붙이던 학생은</h4><p><span>힘 빼는 법</span>을<br>알려 줍니다</p></div>
+ </div>
+ <div class="voice rv">
+  <p>혼자 있고 싶을 때는 혼자 두고, 여러 방법을 추천해 줘서 제 성격과 잘 맞았어요.</p>
+  <small>재원생 박ㅇㅇ 학생</small>
+ </div>
+</section>
+
+<!-- 10 운영진 -->
+<section class="sec white">
+ <p class="lead">누가 관리하나요?</p>
+ <h2 class="h">재수를 직접 겪어 본 선생님들이<br><span class="em">오래 함께합니다</span></h2>
+ <div class="spec rv">
+  <div class="top"><span>정성훈 원장</span><strong>학생 지도 25년 이상</strong></div>
+  <div><span>부원장</span><strong>2명</strong></div>
+  <div><span>질문 답변</span><strong>부원장님 · 전문 강사님</strong></div>
+  <div><span>멘토</span><strong>전 과목 9명</strong></div>
+ </div>
+ <p class="desc">멘토 선생님들은 오래 근무했고, 재수를 직접 해 본 분들입니다. <strong>이 학원을 거쳐 멘토가 된 선생님도 있습니다.</strong></p>
+</section>
+
+<!-- 11 입시 상담 -->
+<section class="sec paper v">
+ <p class="lead">등록하면 가장 먼저 하는 일</p>
+ <h2 class="h">공부보다 먼저,<br><span class="em">입시 방향부터 잡습니다</span></h2>
+ <div class="fork rv">
+  <div class="start">등록하면 첫 상담</div>
+  <div class="stem"></div>
+  <div class="goal">가고 싶은 학과</div>
+  <div class="branches">
+   <div class="b">국어<small>화작·언매 중 선택</small></div>
+   <div class="b">탐구<small>사탐·과탐 중 선택</small></div>
+   <div class="b">전형<small>수시·논술 준비 여부</small></div>
+  </div>
+ </div>
+ <p class="desc">가고 싶은 학과에 따라 유리한 선택과목이 다릅니다. 그래서 방향부터 정하고 공부를 시작합니다.</p>
+ <div class="mock rv">
+  <h4>모의고사는 골라서 보고, 끝나면 분석합니다</h4>
+  <ul><li>더프리미엄</li><li>서바이벌</li><li>이감 국어</li><li>학력평가</li><li>평가원</li></ul>
+  <p>어떤 시험을 볼지는 멘토와 상담해 정하고, 결과 분석은 다음 계획에 바로 반영합니다.</p>
+ </div>
+</section>
+
+<!-- 12 공간 -->
+<section class="sec mint">
+ <p class="lead">공간</p>
+ <h2 class="h">하루 종일 앉아 있는 곳이라<br><span class="em">공기부터 신경 썼습니다</span></h2>
+ <div class="fac">
+  <div class="rv"><svg><use href="#air"/></svg><b>HEPA 필터</b><small>공기 정화</small></div>
+  <div class="rv"><svg><use href="#air"/></svg><b>공조기</b><small>이산화탄소 조절</small></div>
+  <div class="rv"><svg><use href="#snow"/></svg><b>좌석별 냉방</b><small>자리마다 따로</small></div>
+  <div class="rv"><svg><use href="#seat"/></svg><b>1인실</b><small>칸막이로 독립된 자리</small></div>
+  <div class="rv"><svg><use href="#lines"/></svg><b>여학생 줄 분리</b><small>일반석</small></div>
+  <div class="rv"><svg><use href="#seat"/></svg><b>약 60석</b><small>넓은 공간</small></div>
+ </div>
+ <div class="hours">
+  <div><span>월~금</span><strong>아침 8시 ~ 밤 10시</strong></div>
+  <div><span>토요일</span><strong>아침 9시 ~ 밤 10시</strong></div>
+  <div><span>밤 10시 이후</span><strong>남아서 더 공부 가능</strong></div>
+ </div>
+ <p class="ex">방학·재수생 기준입니다</p>
+</section>
+
+<!-- 13 대상 -->
+<section class="sec white who">
+ <div class="q"><b>Q</b>재수생만 다니나요?</div>
+ <h2 class="h">재수생부터<br><span class="em">고등학생까지 함께합니다</span></h2>
+ <div class="stack">
+  <div class="card rv"><span class="ck"><svg><use href="#ck"/></svg></span><p>재수생·N수생<small>다시 도전하는 학생</small></p></div>
+  <div class="card rv"><span class="ck"><svg><use href="#ck"/></svg></span><p>예비 고3·고등학생<small>방학에는 예비 고1부터 함께합니다</small></p></div>
+  <div class="card rv"><span class="ck"><svg><use href="#ck"/></svg></span><p>검정고시생<small>일하다 다시 도전하는 분도 있습니다</small></p></div>
+ </div>
+ <div class="fit rv">
+  <h4>이런 학생과 특히 잘 맞습니다</h4>
+  <p>하고 싶은 마음은 있는데 방법을 모르는 학생, 누군가 믿어 주면 더 잘하는 학생</p>
+ </div>
+</section>
+
+<!-- 14 상담 -->
+<section class="sec mint" id="process">
+ <div class="q"><b>Q</b>상담은 어떻게 진행되나요?</div>
+ <h2 class="h">공부 방법을 모르겠다면,<br><span class="em">그건 저희가<br>해결해 드릴 수 있습니다</span></h2>
+ <div class="tl">
+  <div><i>1</i><span><b>아래에서 세 가지 고르고 연락처 남기기</b><small>1분이면 끝납니다</small></span></div>
+  <div><i>2</i><span><b>학원에서 먼저 전화드립니다</b><small>편한 시간을 여쭙고 방문 날짜를 잡아 드립니다</small></span></div>
+  <div><i>3</i><span><b>방문 상담 30분~1시간</b><small>대략적인 공부 계획과 관리 방법을 설명드립니다</small></span></div>
+  <div><i>4</i><span><b>등록 후 입시 상담 → 한 달 계획표</b><small>그다음부터 주간 점검과 월요일 보고가 이어집니다</small></span></div>
+ </div>
+ <figure class="photo rv"><img src="img/talk.jpg" alt="상담 테이블 위에 마주 놓인 찻잔 두 개와 노트"></figure>
+ <p class="desc"><strong>10분만 오셔서 자리만 보고 가셔도 괜찮습니다.</strong><br>주말 상담도 가능합니다.</p>
+</section>
+
+<section class="lf-wrap" id="consult">
+ <p class="lf-title">전화 상담 신청</p>
+ <p class="lf-line">세 가지만 골라 주시면<br>저희가 먼저 연락드릴게요.</p>
+ <div class="lf" id="lf"></div>
+ <p class="addr2"><strong>노원역 5번 출구에서 도보 약 1분</strong>PK독학재수학원 노원점</p>
+</section>
+
+<footer><strong>PK독학재수학원 노원점</strong>공부는 본인이 하되, 혼자라는 생각이 들지 않게<br><span style="font-size:11.5px;opacity:.8">페이지의 사진은 이해를 돕기 위한 연출 이미지입니다</span></footer>
+</main>
+
+<nav class="sticky" id="sticky" aria-label="전화 상담 신청">
+ <a class="btn main" href="#consult">전화 상담 신청하기</a>
+</nav>
+
+<script>
+/* 구글 시트 Apps Script 웹앱 /exec 주소를 넣으면 신청이 시트에 저장됩니다 */
+window.LEAD_URL = 'https://script.google.com/macros/s/AKfycbx3HFK5asRYITy37jhNKtBeSxjMtti7PntBCXQajKgMTYvtAHqWmWkKCwohFp_i1aDnxQ/exec';
+{
+ const BRANCH='PK 노원';
+ const QS=[
+  {k:'channel',t:'어떻게 알게 되셨나요?',o:['네이버 검색','블로그','맘카페','지인 소개','현수막·전단','기타']},
+  {k:'priority',t:'가장 중요하게 보시는 건요?',o:['공부 계획 관리','모르는 문제 질문','매주 점검·보고','입시 방향 상담','학원과 거리','비용']},
+  {k:'start',t:'언제부터 생각하세요?',o:['이번 겨울방학','지금 바로','새 학기','알아보는 중']}
+ ];
+ const GR=['고1','고2','고3','재수·N수'];
+ const ans={channel:'',priority:'',start:'',grade:''};
+ const box=document.getElementById('lf');
+ const ck='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ box.innerHTML=QS.map((q,i)=>`<div class="lf-q${i===0?' open':''}" data-i="${i}">
+   <button type="button" class="lf-h" aria-expanded="${i===0}"><span class="n">Q${i+1}</span><span class="t">${q.t}</span><span class="v">선택</span></button>
+   <div class="lf-o">${q.o.map(o=>`<button type="button" class="lf-c" data-v="${o}"><span class="bx">${ck}</span>${o}</button>`).join('')}</div>
+  </div>`).join('')+
+  `<div class="lf-g"><span class="lb">학년</span><div class="bt">${GR.map(g=>`<button type="button" data-g="${g}">${g}</button>`).join('')}</div></div>
+  <div class="lf-b">
+   <input type="tel" id="lfTel" inputmode="numeric" autocomplete="tel" placeholder="연락받으실 번호 (숫자만)" maxlength="13" aria-label="연락처">
+   <label class="lf-a"><input type="checkbox" id="lfAgree">상담 연락 목적의 연락처 수집에 동의합니다</label>
+   <p class="lf-e" id="lfErr" role="alert"></p>
+   <button type="button" class="lf-s" id="lfSend">신청하기</button>
+  </div>`;
+ const qs=[...box.querySelectorAll('.lf-q')];
+ const open=i=>qs.forEach((q,j)=>{q.classList.toggle('open',j===i);q.querySelector('.lf-h').setAttribute('aria-expanded',j===i)});
+ qs.forEach((q,i)=>{
+  q.querySelector('.lf-h').addEventListener('click',()=>open(q.classList.contains('open')?-1:i));
+  q.querySelectorAll('.lf-c').forEach(c=>c.addEventListener('click',()=>{
+   q.querySelectorAll('.lf-c').forEach(x=>x.classList.toggle('on',x===c));
+   ans[QS[i].k]=c.dataset.v; q.querySelector('.v').textContent=c.dataset.v; q.classList.add('done');
+   const next=qs.findIndex((x,j)=>j>i&&!ans[QS[j].k]); open(next);
+  }));
+ });
+ box.querySelectorAll('.lf-g button').forEach(b=>b.addEventListener('click',()=>{
+  box.querySelectorAll('.lf-g button').forEach(x=>x.classList.toggle('on',x===b)); ans.grade=b.dataset.g;
+ }));
+ const tel=document.getElementById('lfTel'),err=document.getElementById('lfErr'),send=document.getElementById('lfSend');
+ tel.addEventListener('input',()=>{
+  const d=tel.value.replace(/\D/g,'').slice(0,11);
+  tel.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
+ });
+ send.addEventListener('click',async()=>{
+  const miss=QS.map((q,i)=>ans[q.k]?'':'Q'+(i+1)).filter(Boolean);
+  if(miss.length){err.textContent=miss.join(', ')+'을 골라 주세요.';open(QS.findIndex(q=>!ans[q.k]));return}
+  if(!ans.grade){err.textContent='학년을 골라 주세요.';return}
+  const digits=tel.value.replace(/\D/g,'');
+  if(digits.length<10||digits.length>11){err.textContent='연락처를 다시 확인해 주세요.';tel.focus();return}
+  if(!document.getElementById('lfAgree').checked){err.textContent='연락처 수집에 동의해 주세요.';return}
+  if(!window.LEAD_URL){err.textContent='지금은 신청을 받을 수 없습니다. 잠시 후 다시 시도해 주세요.';return}
+  err.textContent='';send.disabled=true;send.textContent='보내는 중…';
+  try{
+   await fetch(window.LEAD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({branch:BRANCH,channel:ans.channel,priority:ans.priority,start:ans.start,grade:ans.grade,tel:tel.value,agree:'동의',page:location.href})});
+   box.innerHTML='<p class="lf-ok">신청됐습니다. 확인 후 먼저 전화드릴게요.</p>';
+  }catch(x){err.textContent='지금은 신청을 받을 수 없습니다. 잠시 후 다시 시도해 주세요.';send.disabled=false;send.textContent='신청하기'}
+ });
+ const st=document.getElementById('sticky');
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(es=>es.forEach(e=>{st.style.display=e.isIntersecting?'none':''}),{threshold:0}).observe(document.getElementById('consult'));
+ }
+ const els=document.querySelectorAll('.rv');
+ if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+  els.forEach(el=>io.observe(el));
+ } else els.forEach(el=>el.classList.add('on'));
+}
+</script>
+</body>
+</html>
